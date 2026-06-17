@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PromptBazaar AI Marketplace</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="PromptBazaar home">
+        <span class="brand-mark">P</span>
+        <span>PromptBazaar</span>
+      </a>
+      <nav class="top-nav" aria-label="Primary navigation">
+        <a href="#market">Marketplace</a>
+        <a href="#generator">Live AI</a>
+        <a href="#saved">Saved</a>
+      </nav>
+      <button class="ghost-button" id="themeToggle" type="button" aria-label="Toggle theme">☾</button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">বাংলা + English prompt marketplace</p>
+          <h1>Ready-made AI prompts, instant category-wise.</h1>
+          <p>
+            Logo, reel caption, CV, business idea select করুন; premium prompt cards
+            দেখুন, copy করুন, save করুন, অথবা free no-key AI endpoint দিয়ে live
+            variation generate করুন।
+          </p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#generator">Generate Now</a>
+            <a class="secondary-button" href="#market">Browse Prompts</a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="AI prompt marketplace illustration">
+          <img src="https://image.pollinations.ai/prompt/premium%20AI%20prompt%20marketplace%20workspace%2C%20abstract%20prompt%20cards%20category%20tiles%20logo%20reel%20captions%20CV%20business%20ideas%2C%20sleek%20modern%20editor%20interface%20no%20readable%20text%20no%20watermark?width=1280&height=720&nologo=true&seed=71" alt="" />
+          <div class="status-card">
+            <span class="pulse"></span>
+            <strong id="liveStatus">Live marketplace ready</strong>
+            <small id="lastUpdated">Updated just now</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats-strip" aria-label="Marketplace statistics">
+        <div>
+          <strong id="promptCount">0</strong>
+          <span>Prompt templates</span>
+        </div>
+        <div>
+          <strong>4</strong>
+          <span>Business categories</span>
+        </div>
+        <div>
+          <strong id="savedCount">0</strong>
+          <span>Saved prompts</span>
+        </div>
+        <div>
+          <strong>Free</strong>
+          <span>Pollinations API</span>
+        </div>
+      </section>
+
+      <section class="workspace" id="generator">
+        <aside class="control-panel" aria-label="Prompt generator controls">
+          <div class="panel-heading">
+            <p class="eyebrow">Category select</p>
+            <h2>Prompt Studio</h2>
+          </div>
+
+          <div class="category-grid" id="categoryGrid" role="list"></div>
+
+          <label class="field">
+            <span>Target / Topic</span>
+            <input id="topicInput" type="text" value="premium skincare brand" />
+          </label>
+
+          <label class="field">
+            <span>Tone</span>
+            <select id="toneSelect">
+              <option value="premium and confident">Premium</option>
+              <option value="friendly and local">Friendly</option>
+              <option value="bold and viral">Viral</option>
+              <option value="professional and concise">Professional</option>
+            </select>
+          </label>
+
+          <div class="field">
+            <span>Output language</span>
+            <div class="segmented" role="group" aria-label="Output language">
+              <button class="active" type="button" data-lang="Bangla">বাংলা</button>
+              <button type="button" data-lang="English">English</button>
+              <button type="button" data-lang="Bangla-English mix">Mix</button>
+            </div>
+          </div>
+
+          <label class="field">
+            <span>Creativity</span>
+            <input id="creativityRange" type="range" min="1" max="5" value="3" />
+          </label>
+
+          <div class="action-row">
+            <button class="primary-button" id="generateBtn" type="button">Generate Live</button>
+            <button class="icon-button" id="shuffleBtn" type="button" aria-label="Shuffle template">⟳</button>
+          </div>
+
+          <div class="api-card" aria-label="Free API status">
+            <div>
+              <p class="eyebrow">AI API mode</p>
+              <strong id="apiProviderName">Pollinations AI</strong>
+              <span id="apiProviderNote">No-key fallback. Add Gemini key for stronger prompt generation.</span>
+            </div>
+            <label class="field compact-field">
+              <span>Gemini API key</span>
+              <input id="geminiKeyInput" type="password" placeholder="Paste new Gemini key here" autocomplete="off" />
+            </label>
+            <div class="api-key-actions">
+              <button class="secondary-button" id="saveGeminiKeyBtn" type="button">Save Key</button>
+              <button class="ghost-button" id="clearGeminiKeyBtn" type="button">Clear</button>
+            </div>
+            <div class="api-status-row">
+              <span class="api-status-dot" id="apiStatusDot"></span>
+              <span id="apiStatusText">Ready to check</span>
+            </div>
+            <button class="secondary-button" id="checkApiBtn" type="button">Check API</button>
+          </div>
+        </aside>
+
+        <section class="output-panel" aria-label="Live prompt output">
+          <div class="output-toolbar">
+            <div>
+              <p class="eyebrow">Real-time output</p>
+              <h2 id="outputTitle">Logo Prompt</h2>
+            </div>
+            <span class="api-pill" id="apiPill">Local engine</span>
+          </div>
+
+          <pre id="promptOutput"></pre>
+
+          <div class="output-actions">
+            <button class="secondary-button" id="copyOutputBtn" type="button">Copy Prompt</button>
+            <button class="secondary-button" id="saveOutputBtn" type="button">Save</button>
+          </div>
+
+          <div class="image-lab" aria-label="AI photo generator">
+            <div class="image-lab-copy">
+              <p class="eyebrow">Free photo API</p>
+              <h3>Generate photo from this idea</h3>
+              <p id="imagePromptPreview"></p>
+              <div class="segmented image-size-tabs" role="group" aria-label="Image size">
+                <button class="active" type="button" data-size="square">Square</button>
+                <button type="button" data-size="wide">Wide</button>
+                <button type="button" data-size="reel">Reel</button>
+              </div>
+              <div class="output-actions">
+                <button class="primary-button" id="generateImageBtn" type="button">Generate Photo</button>
+                <a class="secondary-button disabled-link" id="openImageLink" href="#" target="_blank" rel="noreferrer">Open Direct</a>
+              </div>
+              <small class="image-help" id="imageHelp">No API key needed. Direct link stays available if preview is blocked.</small>
+            </div>
+            <figure class="image-preview">
+              <div class="image-placeholder" id="imagePlaceholder">Photo preview will appear here</div>
+              <img id="generatedImage" alt="Generated AI visual preview" />
+            </figure>
+          </div>
+        </section>
+      </section>
+
+      <section class="market-section" id="market">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Prompt marketplace</p>
+            <h2>Ready-made prompt cards</h2>
+          </div>
+          <label class="search-box">
+            <span class="sr-only">Search prompts</span>
+            <input id="searchInput" type="search" placeholder="Search logo, CV, caption..." />
+          </label>
+        </div>
+        <div class="prompt-grid" id="promptGrid"></div>
+      </section>
+
+      <section class="saved-section" id="saved">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Personal collection</p>
+            <h2>Saved prompts</h2>
+          </div>
+          <button class="ghost-button" id="clearSavedBtn" type="button">Clear saved</button>
+        </div>
+        <div class="saved-list" id="savedList"></div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
